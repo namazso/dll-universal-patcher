@@ -1,0 +1,27 @@
+[package]
+name = "dll-universal-patcher"
+version = "0.2.0"
+edition = "2024"
+description = "Universal Windows DLL for applying in-memory patches to applications"
+
+[lib]
+name = "dll_universal_patcher"
+crate-type = ["cdylib"]
+
+[dependencies]
+regex-automata = { version = "0.4.19", default-features = false, features = ["alloc", "syntax", "meta", "nfa", "hybrid", "perf"] }
+regex-syntax = { version = "0.8.12", default-features = false }
+serde = { version = "1.0", default-features = false, features = ["alloc", "derive"] }
+spin = { version = "0.12", default-features = false, features = ["spin_mutex", "once"] }
+toml = { version = "1.2", default-features = false, features = ["parse", "serde"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = false
+debug = true
+
+[profile.dev]
+panic = "abort"
